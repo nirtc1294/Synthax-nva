@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Edunav — Education & Business Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0f1724;
+--card:#0b1220;
+--muted:#9aa4b2;
+--accent1:#6ee7b7;
+--accent2:#60a5fa;
+--glass: rgba(255,255,255,0.04);
+--glass-2: rgba(255,255,255,0.02);
+--max-width:1100px;
+color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;color:#e6eef6;background:linear-gradient(180deg,#071427 0%, #071827 60%);-webkit-font-smoothing:antialiased}
+.container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+header{backdrop-filter: blur(6px);background:rgba(7,20,39,0.8);padding:18px 0;position:sticky;top:0;z-index:40}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#07203a;box-shadow:0 6px 20px rgba(96,165,250,0.08);}
+.brand h1{margin:0;font-size:18px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;transition:color 0.2s}
+nav a:hover{color:#e6eef6}
+.btn{padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#042433;text-decoration:none;font-weight:700}
+.btn:hover{opacity:0.9;color:#042433}
+
+section{padding:60px 0}
+
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+.hero-left{padding-right:8px}
+h2{font-size:34px;margin:0 0 12px;line-height:1.05}
+p.lead{color:var(--muted);margin:0 0 22px}
+.kpis{display:flex;gap:14px;margin-top:18px}
+.kpi{background:var(--glass);padding:12px;border-radius:12px;min-width:110px;text-align:center}
+.kpi strong{display:block;font-size:18px}
+
+.card{background:linear-gradient(180deg,var(--card), rgba(10,14,20,0.6));padding:18px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+.hero-right .card{display:flex;flex-direction:column;gap:12px}
+.feature-item{display:flex;gap:12px;align-items:flex-start}
+.icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:grid;place-items:center;font-weight:700;color:#042433}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+.feature{background:var(--glass-2);padding:18px;border-radius:12px}
+.feature h3{margin:0 0 6px}
+.feature p{margin:0;color:var(--muted);font-size:14px}
+
+.pricing{display:flex;gap:18px;margin:28px 0}
+.plan{flex:1;padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+.plan h4{margin:0 0 8px}
+.price{font-size:28px;font-weight:800}
+.plan ul{padding-left:18px;color:var(--muted)}
+
+.page-header{padding:40px 0;text-align:center}
+
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:40px 0}
+.service-card{background:linear-gradient(180deg,var(--card), rgba(10,14,20,0.6));padding:28px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+.service-icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+.service-card h3{margin:0 0 12px;font-size:22px}
+.service-card p{color:var(--muted);margin:0 0 16px;line-height:1.6}
+.service-features{list-style:none;padding:0;margin:0}
+.service-features li{color:var(--muted);padding:8px 0;border-top:1px solid rgba(255,255,255,0.03);font-size:14px}
+.service-features li:first-child{border-top:none}
+.service-features li::before{content:"✓";color:var(--accent1);margin-right:10px;font-weight:700}
+
+.about-content{max-width:800px;margin:0 auto;text-align:center}
+.about-content p{color:var(--muted);line-height:1.8;margin-bottom:20px}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:40px 0}
+.contact-card{background:linear-gradient(180deg,var(--card), rgba(10,14,20,0.6));padding:24px;border-radius:16px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{color:var(--muted);font-size:14px;font-weight:600}
+.form-group input,
+.form-group textarea{background:var(--glass);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;color:#e6eef6;font-family:inherit;font-size:14px}
+.form-group input:focus,
+.form-group textarea:focus{outline:none;border-color:var(--accent2)}
+.form-group textarea{resize:vertical;min-height:120px}
+
+.submit-btn{padding:12px 20px;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#042433;font-weight:700;border:none;cursor:pointer;font-size:16px}
+.submit-btn:hover{opacity:0.9}
+
+.contact-info h3{margin:0 0 20px;font-size:20px}
+.info-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:20px}
+.info-icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:grid;place-items:center;font-weight:700;color:#042433;flex-shrink:0}
+.info-content strong{display:block;margin-bottom:4px}
+.info-content span{color:var(--muted);font-size:14px}
+
+footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center}
+
+@media (max-width:980px){
+.hero{grid-template-columns:1fr}
+.features{grid-template-columns:repeat(2,1fr)}
+.services-grid{grid-template-columns:1fr}
+.contact-grid{grid-template-columns:1fr}
+nav ul{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">E</div>
+      <h1>Edunav</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="btn">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME SECTION -->
+<section id="home">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-left">
+        <h2>Education & Business Solutions for the Future</h2>
+        <p class="lead">We help institutions modernize learning, operations, and technology.</p>
+        <div class="kpis">
+          <div class="kpi"><strong>150+</strong>Clients</div>
+          <div class="kpi"><strong>98%</strong>Success Rate</div>
+          <div class="kpi"><strong>24/7</strong>Support</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="card">
+          <div class="feature-item">
+            <div class="icon">✓</div>
+            <div><strong>AI Automation</strong><br>Transform your workflows</div>
+          </div>
+          <div class="feature-item">
+            <div class="icon">★</div>
+            <div><strong>Smart LMS</strong><br>Modern learning experiences</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <h3>AI Quizzes and Homework</h3>
+        <p>Easy test generation.</p>
+      </div>
+      <div class="feature">
+        <h3>Teacher Interface</h3>
+        <p>Attendance and History made easy.</p>
+      </div>
+      <div class="feature">
+        <h3>Tech Solutions</h3>
+        <p>CRM for Businesses</p>
+      </div>
+    </div>
+
+    <div class="pricing">
+      <div class="plan">
+        <h4>Standard</h4>
+        <div class="price">Free</div>
+        <ul>
+          <li>Basic Features</li>
+          <li>Support</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <h4>Premium</h4>
+        <div class="price">Free (we can't charge you anything.)</div>
+        <ul>
+          <li>AI Automation Tools</li>
+          <li>Priority Support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+  <div class="container">
+    <div class="page-header">
+      <h2>Our Services</h2>
+      <p class="lead">Comprehensive solutions to transform your educational and business operations.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3>Training Programs</h3>
+        <p>Advanced skill-building workshops and certification programs designed to upskill your team and drive organizational growth.</p>
+        <ul class="service-features">
+          <li>Custom curriculum development</li>
+          <li>Expert-led workshops</li>
+          <li>Industry certifications</li>
+          <li>Ongoing support and resources</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3>Business Consulting</h3>
+        <p>Strategic guidance and end-to-end support to help institutions modernize operations and achieve their goals.</p>
+        <ul class="service-features">
+          <li>Process optimization</li>
+          <li>Strategic planning</li>
+          <li>Change management</li>
+          <li>Performance analytics</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3>AI Automation</h3>
+        <p>Intelligent automation solutions that streamline workflows, reduce manual tasks, and boost productivity across your organization.</p>
+        <ul class="service-features">
+          <li>Workflow automation</li>
+          <li>AI-powered analytics</li>
+          <li>Custom integrations</li>
+          <li>Scalable solutions</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3>Smart LMS</h3>
+        <p>Modern learning management platform with advanced features for course creation, student engagement, and progress tracking.</p>
+        <ul class="service-features">
+          <li>Intuitive course builder</li>
+          <li>Real-time progress tracking</li>
+          <li>Interactive assessments</li>
+          <li>Mobile-friendly access</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3>Custom Tech Solutions</h3>
+        <p>Tailored software development and technology implementation to meet your unique organizational needs.</p>
+        <ul class="service-features">
+          <li>Custom platform development</li>
+          <li>System integration</li>
+          <li>API development</li>
+          <li>Technical support</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"></div>
+        <h3>Data Analytics</h3>
+        <p>Transform your data into actionable insights with comprehensive analytics and reporting solutions.</p>
+        <ul class="service-features">
+          <li>Custom dashboards</li>
+          <li>Predictive analytics</li>
+          <li>Data visualization</li>
+          <li>Real-time reporting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="container">
+    <div class="page-header">
+      <h2>About Edunav</h2>
+      <p class="lead">Pioneering the future of education and business technology.</p>
+    </div>
+
+    <div class="about-content">
+      <p>Founded with a vision to transform how institutions approach learning and operations, Edunav has become a trusted partner for organizations seeking to modernize their technology infrastructure and educational delivery.</p>
+      <p>Our team of experts combines deep industry knowledge with cutting-edge technology to deliver solutions that drive real results. From AI-powered automation to comprehensive learning management systems, we're committed to helping our clients succeed in an increasingly digital world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="container">
+    <div class="page-header">
+      <h2>Get in Touch</h2>
+      <p class="lead">We'd love to hear from you. Reach out to discuss how we can help.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Send us a message</h3>
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-card">
+        <h3>Contact Information</h3>
+        <div class="info-item">
+          <div class="info-icon"></div>
+          <div class="info-content">
+            <strong>Email</strong>
+            <span>ninjuptk@gmail.com</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"></div>
+          <div class="info-content">
+            <strong>Phone</strong>
+            <span>+91-8431513764</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"></div>
+          <div class="info-content">
+            <strong>Location</strong>
+            <span>123 Polaris School of Technology<br>Divyasree tech park</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"></div>
+          <div class="info-content">
+            <strong>Business Hours</strong>
+            <span>Monday - Friday: 9am - 6pm<br>Weekend: By appointment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<center>
+<h1>
+    <button class="submit-btn" onclick = "window.location.href = 'attendance'">Try our teacher comprehensive software today! </button>
+</h1>
+<h1>
+    <button class="submit-btn" onclick = "window.location.href = 'crmindex'">Try our CRM Software </button>
+</h1>
+
+</center>
+<footer class="container">
+  © 2025 Edunav. All rights reserved. Not really, but its cool.
+</footer>
+
+</body>
+</html>

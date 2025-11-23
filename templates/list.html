@@ -1,0 +1,11 @@
+{% extends 'status.html' %}
+
+{% block content %}
+    Here are the list of people that attempted your quiz! <br>
+    <ol>
+        {% for attemptie in attempties %}
+            <li><a href="{{ url_for('fetch_results', quiz_id=quiz_id, name=attemptie )}}">{{attemptie}}</a></li>
+        {% endfor %}
+    </ol>
+    <!-- <a href="{{ url_for()}}" download></a> -->
+{% endblock content %}

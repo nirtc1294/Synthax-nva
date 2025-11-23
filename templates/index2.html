@@ -1,0 +1,45 @@
+{% extends 'upload_csv.html' %}
+
+{% block body %}
+    
+    <form action="{{ url_for('submitquiz', quiz_id=quiz_id)}}", method="POST">
+        <p class = 'big'>
+            <span id = 'seconds'>{{ time }}</span> seconds left.
+        </p>
+        <p class = "bold">
+            Read each question carefully and select the best possible answers form the given choices.
+        </p>
+        {% for question in questions %}
+        <div class = 'question'>
+            <p>{{ question.question }}</p>
+            <select name="optgroup{{loop.index0}}" id="optgroup{{loop.index0}}">
+                {% for option in question.options %}
+                    <option value="{{loop.index}}">{{ option }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endfor %}
+        <button type="submit">Submit your responses!</button>
+    </form>
+    <script>
+        let username = prompt('Enter your name');
+        let form = document.querySelector('form');
+        let span = document.querySelector('span');
+        let seconds = span.innerHTML - 0;
+        function update () {
+            seconds--;
+            console.log(seconds);
+            span.innerHTML = seconds + "";
+            if (!seconds) {
+                form.submit()
+            }
+        }
+        setInterval(update, 1000  )
+
+        form.onformdata = function (e) {
+            const fd = e.formData
+            fd.append('name', username)
+        }
+        
+    </script>
+{% endblock body %}

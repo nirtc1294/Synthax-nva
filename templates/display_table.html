@@ -1,0 +1,36 @@
+{% extends 'upload_csv.html' %}
+
+{% block body %}
+    <table>
+        <tr>
+            <th>Questions</th>
+            <th>Your answer</th>
+            <th>Correct Answer</th>
+        </tr>
+        {% for question in questions %}
+            <tr>
+                <td>{{ question.question }}</td>
+                <td>{{ question.your_answer }}</td>
+                <td>{{ question.correct_answer }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    <hr>
+    <ul>
+        <li>Correct questions : <span id = 'correct'></span></li>
+        <li>Wrong questions : <span id = 'wrong'></span></li>
+    </ul>
+    <script>
+        let questions = -1;
+        let correctQuestions = 0;
+        for (let row of Array.from(document.querySelectorAll('tr'))) {
+            questions++;
+            if (row.children[1].innerHTML == row.children[2].innerHTML) {
+                row.children[1].classList.add('correct');
+                correctQuestions++;
+            }
+        }
+        document.querySelector('#correct').innerHTML = correctQuestions.toString()
+        document.querySelector('#wrong').innerHTML = (questions - correctQuestions).toString()
+    </script>
+{% endblock body %}

@@ -1,0 +1,7 @@
+{% extends 'status.html' %}
+
+{% block content %}
+    Your quiz was successfully generated! Here is the code: '{{ code }}'. <br>
+    Here is the link : <a href="{{ url_for('return_quiz_id', quiz_id = code) }}">Access the quiz</a> <br>
+    The link for checking the results is : <a href="{{ url_for('show_attempties', quiz_id = code) }}">Check Results</a>
+{% endblock content %}

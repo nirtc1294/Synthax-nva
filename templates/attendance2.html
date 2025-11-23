@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Homepage</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0f1a;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #111620;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,255,229,0.08);
+    padding: 30px;
+}
+
+/* TITLE */
+h1 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.date {
+    text-align: center;
+    color: #cfd3df;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* ADD STUDENT */
+.add-student {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.add-student input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #1e2533;
+    background: #0f1724;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.add-student input:focus {
+    outline: none;
+    border-color: #00ffe5;
+}
+
+.add-student button {
+    padding: 12px 24px;
+    background: #00ffe5;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.add-student button:hover {
+    background: #00c2b8;
+}
+
+/* ROLL CALL BUTTON */
+.roll-call-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #00ffe5 0%, #00c2b8 100%);
+    color: black;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+.roll-call-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 229, 0.3);
+}
+
+.roll-call-btn:disabled {
+    background: #333;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* STUDENT LIST ITEMS */
+.student-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #1a2233;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.student-item.present {
+    background: #143022;
+    border-left: 4px solid #28a745;
+}
+
+.student-item.absent {
+    background: #331a1f;
+    border-left: 4px solid #dc3545;
+}
+
+.student-name {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+/* STUDENT STATUS BADGES */
+.student-status {
+    margin: 0 15px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-present {
+    background: #28a745;
+    color: white;
+}
+
+.status-absent {
+    background: #dc3545;
+    color: white;
+}
+
+.status-unmarked {
+    background: #ffc107;
+    color: black;
+}
+
+/* BUTTON GROUP */
+.button-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-present {
+    background: #28a745;
+    color: white;
+}
+
+.btn-present:hover {
+    background: #218838;
+}
+
+.btn-absent {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-absent:hover {
+    background: #c82333;
+}
+
+.btn-history {
+    background: #00ffe5;
+    color: black;
+}
+
+.btn-history:hover {
+    background: #00c2b8;
+}
+
+.btn-remove {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-remove:hover {
+    background: #5a6268;
+}
+
+/* SUMMARY */
+.summary {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    padding: 20px;
+    background: #1a2233;
+    border-radius: 8px;
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00ffe5;
+}
+
+.summary-label {
+    color: #cfd3df;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.clear-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 30px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.clear-btn:hover {
+    background: #c82333;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #9aa2b2;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #111620;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* MODAL HEADER */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #1e2533;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+/* HISTORY ITEMS */
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background: #1a2233;
+    border-radius: 8px;
+    border-left: 4px solid #333;
+}
+
+.history-item.present {
+    background: #143022;
+    border-left-color: #28a745;
+}
+
+.history-item.absent {
+    background: #331a1f;
+    border-left-color: #dc3545;
+}
+
+.history-date {
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.history-status {
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 30px;
+    color: #9aa2b2;
+}
+
+/* HISTORY STATS */
+.history-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #1a2233;
+    border-radius: 8px;
+}
+
+.history-stat {
+    text-align: center;
+}
+
+.history-stat-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ffe5;
+}
+
+.history-stat-label {
+    font-size: 12px;
+    color: #cfd3df;
+    margin-top: 3px;
+}
+
+/* ROLL CALL MODAL */
+.roll-call-modal .modal-content {
+    max-width: 600px;
+    text-align: center;
+}
+
+.roll-call-progress {
+    margin-bottom: 25px;
+    font-size: 16px;
+    color: #cfd3df;
+}
+
+.roll-call-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #1e2533;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.roll-call-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ffe5, #00c2b8);
+    transition: width 0.3s ease;
+}
+
+.roll-call-student-name {
+    font-size: 42px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 30px 0;
+    padding: 20px;
+    background: #1a2233;
+    border-radius: 12px;
+}
+
+.roll-call-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.roll-call-btn-large {
+    padding: 20px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    min-width: 150px;
+}
+
+.roll-call-btn-present {
+    background: #28a745;
+    color: white;
+}
+
+.roll-call-btn-present:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.roll-call-btn-absent {
+    background: #dc3545;
+    color: white;
+}
+
+roll-call-btn-absent:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+.roll-call-skip {
+    margin-top: 20px;
+}
+
+.roll-call-btn-skip {
+    padding: 12px 30px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.roll-call-btn-skip:hover {
+    background: #5a6268;
+}
+
+.roll-call-complete {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.roll-call-complete h3 {
+    font-size: 32px;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.roll-call-summary {
+    background: #1a2233;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.roll-call-summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.roll-call-btn-done {
+    padding: 15px 40px;
+    background: #00ffe5;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.roll-call-btn-done:hover {
+    background: #00c2b8;
+}
+    </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Teacher Homepage</h1>
+        <div class="date" id="currentDate"></div>
+
+        <div class="add-student">
+            <input type="text" id="studentName" placeholder="Enter student name..." />
+            <button onclick="addStudent()">Add Student</button>
+        </div>
+
+        <button class="roll-call-btn" onclick="startRollCall()" id="rollCallBtn">
+             Start Roll Call
+        </button>
+
+        <div class="student-list" id="studentList">
+            <div class="empty-state">No students added yet. Add a student.</div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-item">
+                <div class="summary-number" id="totalStudents">0</div>
+                <div class="summary-label">Total Students</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-number" id="presentCount" style="color: #28a745;">0</div>
+                <div class="summary-label">Present</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-number" id="absentCount" style="color: #dc3545;">0</div>
+                <div class="summary-label">Absent</div>
+            </div>
+        </div>
+
+        <button class="clear-btn" onclick="clearAll()">Clear All Students</button>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalStudentName"></h2>
+                <button class="close-btn" onclick="closeModal('historyModal')">&times;</button>
+            </div>
+            <div id="historyStats"></div>
+            <button id="downloadPdfBtn" class="btn btn-history" style="margin:10px 0; display:none;" onclick="downloadHistoryPdf()">Download PDF</button>
+            <div id="historyContent"></div>
+
+        </div>
+    </div>
+
+    <!-- Roll Call Modal -->
+    <div class="modal roll-call-modal" id="rollCallModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Roll Call</h2>
+                <button class="close-btn" onclick="closeRollCall()">&times;</button>
+            </div>
+            <div id="rollCallContent"></div>
+        </div>
+    </div>
+
+    <script>
+    async function downloadHistoryPdf() {
+    const { jsPDF } = window.jspdf;
+
+    const studentName = document.getElementById('modalStudentName').textContent.replace("'s Attendance History", "");
+    const pdf = new jsPDF();
+
+    pdf.setFontSize(18);
+    pdf.text(`${studentName} - Attendance History`, 10, 15);
+
+    pdf.setFontSize(12);
+    let y = 30;
+
+    const student = students.find(s => s.name === studentName);
+    if (!student || student.history.length === 0) {
+        pdf.text("No attendance records available.", 10, y);
+    } 
+    else {
+        student.history
+            .sort((a, b) => new Date(a.date) - new Date(b.date))
+            .forEach(record => {
+                const date = new Date(record.date).toLocaleDateString("en-US");
+                const line = `${date} — ${record.status.toUpperCase()}`;
+
+                pdf.text(line, 10, y);
+                y += 8;
+
+                // Create a new page if it gets too long
+                if (y > 280) {
+                    pdf.addPage();
+                    y = 20;
+                }
+            });
+    }
+
+    pdf.save(`${studentName}_Attendance_History.pdf`);
+}
+        let students = [];
+        let rollCallIndex = 0;
+        let rollCallList = [];
+
+        // Load students from localStorage
+        function loadStudents() {
+            const saved = localStorage.getItem('attendanceStudents');
+            if (saved) {
+                students = JSON.parse(saved);
+            }
+        }
+
+        // Save students to localStorage
+        function saveStudents() {
+            localStorage.setItem('attendanceStudents', JSON.stringify(students));
+        }
+
+        function getTodayDateString() {
+            const today = new Date();
+            return today.toISOString().split('T')[0];
+        }
+
+        function displayDate() {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('en-US', options);
+        }
+
+        function addStudent() {
+            const input = document.getElementById('studentName');
+            const name = input.value.trim();
+            
+            if (name === '') {
+                alert('Enter a student name');
+                return;
+            }
+
+            students.push({
+                id: Date.now(),
+                name: name,
+                status: 'unmarked',
+                history: []
+            });
+
+            input.value = '';
+            saveStudents();
+            renderStudents();
+        }
+
+        function markAttendance(id, status) {
+            const student = students.find(s => s.id === id);
+            if (student) {
+                student.status = status;
+                
+                // Save to history
+                const today = getTodayDateString();
+                const existingIndex = student.history.findIndex(h => h.date === today);
+                
+                if (existingIndex >= 0) {
+                    student.history[existingIndex].status = status;
+                } else {
+                    student.history.push({
+                        date: today,
+                        status: status
+                    });
+                }
+                
+                saveStudents();
+                renderStudents();
+            }
+        }
+
+        function removeStudent(id) {
+            if (confirm('Are you sure you want to remove this student?')) {
+                students = students.filter(s => s.id !== id);
+                saveStudents();
+                renderStudents();
+            }
+        }
+
+        function renderStudents() {
+            const listContainer = document.getElementById('studentList');
+            const rollCallBtn = document.getElementById('rollCallBtn');
+            
+            if (students.length === 0) {
+                listContainer.innerHTML = '<div class="empty-state">No students added yet. Add a student to get started!</div>';
+                rollCallBtn.disabled = true;
+                updateSummary();
+                return;
+            }
+
+            rollCallBtn.disabled = false;
+
+            listContainer.innerHTML = students.map(student => `
+                <div class="student-item ${student.status}">
+                    <span class="student-name">${student.name}</span>
+                    <span class="student-status status-${student.status}">
+                        ${student.status === 'present' ? '✓ Present' : 
+                          student.status === 'absent' ? '✗ Absent' : 
+                          '- Unmarked'}
+                    </span>
+                    <div class="button-group">
+                        <button class="btn btn-present" onclick="markAttendance(${student.id}, 'present')">Present</button>
+                        <button class="btn btn-absent" onclick="markAttendance(${student.id}, 'absent')">Absent</button>
+                        <button class="btn btn-history" onclick="showHistory(${student.id})">📅 History</button>
+                        <button class="btn btn-remove" onclick="removeStudent(${student.id})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const total = students.length;
+            const present = students.filter(s => s.status === 'present').length;
+            const absent = students.filter(s => s.status === 'absent').length;
+
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('absentCount').textContent = absent;
+        }
+
+        function clearAll() {
+            if (students.length === 0) return;
+            
+            if (confirm('Do you want to clear all the students? This will delete all data permanently.')) {
+                students = [];
+                saveStudents();
+                renderStudents();
+            }
+        }
+
+        function showHistory(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            document.getElementById('modalStudentName').textContent = `${student.name}'s Attendance History`;
+            
+            const historyContent = document.getElementById('historyContent');
+            const historyStats = document.getElementById('historyStats');
+            
+            if (student.history.length === 0) {
+                document.getElementById('downloadPdfBtn').style.display = 'none';
+                historyStats.innerHTML = '';
+                historyContent.innerHTML = '<div class="empty-history">No attendance records yet</div>';
+            } else {
+                // Calculate statistics
+                document.getElementById('downloadPdfBtn').style.display = 'block';
+                const totalDays = student.history.length;
+                const presentDays = student.history.filter(h => h.status === 'present').length;
+                const absentDays = student.history.filter(h => h.status === 'absent').length;
+                const attendanceRate = Math.round((presentDays / totalDays) * 100);
+
+                // Display statistics
+                historyStats.innerHTML = `
+                    <div class="history-stats">
+                        <div class="history-stat">
+                            <div class="history-stat-number">${totalDays}</div>
+                            <div class="history-stat-label">Total Days</div>
+                        </div>
+                        <div class="history-stat">
+                            <div class="history-stat-number" style="color: #28a745;">${presentDays}</div>
+                            <div class="history-stat-label">Present</div>
+                        </div>
+                        <div class="history-stat">
+                            <div class="history-stat-number" style="color: #dc3545;">${absentDays}</div>
+                            <div class="history-stat-label">Absent</div>
+                        </div>
+                        <div class="history-stat">
+                            <div class="history-stat-number" style="color: #667eea;">${attendanceRate}%</div>
+                            <div class="history-stat-label">Attendance Rate</div>
+                        </div>
+                    </div>
+                `;
+
+                const sortedHistory = [...student.history].sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                historyContent.innerHTML = sortedHistory.map(record => {
+                    const date = new Date(record.date);
+                    const dateStr = date.toLocaleDateString('en-US', { 
+                        weekday: 'short', 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                    });
+                    
+                    return `
+                        <div class="history-item ${record.status}">
+                            <span class="history-date">${dateStr}</span>
+                            <span class="history-status status-${record.status}">
+                                ${record.status === 'present' ? '✓ Present' : '✗ Absent'}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            document.getElementById('historyModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Roll Call Functions
+        function startRollCall() {
+            if (students.length === 0) {
+                alert('No students to call!');
+                return;
+            }
+
+            rollCallList = [...students];
+            rollCallIndex = 0;
+            document.getElementById('rollCallModal').classList.add('active');
+            showNextStudent();
+        }
+
+        function showNextStudent() {
+            if (rollCallIndex >= rollCallList.length) {
+                showRollCallComplete();
+                return;
+            }
+
+            const student = rollCallList[rollCallIndex];
+            const progress = ((rollCallIndex) / rollCallList.length) * 100;
+
+            document.getElementById('rollCallContent').innerHTML = `
+                <div class="roll-call-progress">
+                    Student ${rollCallIndex + 1} of ${rollCallList.length}
+                    <div class="roll-call-progress-bar">
+                        <div class="roll-call-progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+                <div class="roll-call-student-name">${student.name}</div>
+                <div class="roll-call-actions">
+                    <button class="roll-call-btn-large roll-call-btn-present" onclick="markRollCall('present')">
+                        ✓ Present
+                    </button>
+                    <button class="roll-call-btn-large roll-call-btn-absent" onclick="markRollCall('absent')">
+                        ✗ Absent
+                    </button>
+                </div>
+                <div class="roll-call-skip">
+                    <button class="roll-call-btn-skip" onclick="skipStudent()">Skip</button>
+                </div>
+            `;
+        }
+
+        function markRollCall(status) {
+            const student = rollCallList[rollCallIndex];
+            markAttendance(student.id, status);
+            rollCallIndex++;
+            showNextStudent();
+        }
+
+        function skipStudent() {
+            rollCallIndex++;
+            showNextStudent();
+        }
+
+        function showRollCallComplete() {
+            const presentCount = students.filter(s => s.status === 'present').length;
+            const absentCount = students.filter(s => s.status === 'absent').length;
+            const unmarkedCount = students.filter(s => s.status === 'unmarked').length;
+
+            document.getElementById('rollCallContent').innerHTML = `
+                <div class="roll-call-complete">
+                    <h3>✓ Roll Call Complete!</h3>
+                    <div class="roll-call-summary">
+                        <div class="roll-call-summary-item">
+                            <span>Present:</span>
+                            <strong style="color: #28a745;">${presentCount}</strong>
+                        </div>
+                        <div class="roll-call-summary-item">
+                            <span>Absent:</span>
+                            <strong style="color: #dc3545;">${absentCount}</strong>
+                        </div>
+                        <div class="roll-call-summary-item">
+                            <span>Unmarked:</span>
+                            <strong style="color: #ffc107;">${unmarkedCount}</strong>
+                        </div>
+                    </div>
+                    <button class="roll-call-btn-done" onclick="closeRollCall()">Done</button>
+                </div>
+            `;
+        }
+
+        function closeRollCall() {
+            document.getElementById('rollCallModal').classList.remove('active');
+            rollCallIndex = 0;
+        }
+
+        function generateMockHistoryForAllStudents() {
+            const startDate = new Date("2025-06-01");
+            const today = new Date();
+
+            students.forEach(student => {
+                // Ensure array exists
+                if (!student.history) student.history = [];
+
+                // Prevent duplicating history if already long
+                if (student.history.length > 50) return;
+
+                let current = new Date(startDate);
+                const newHistory = [];
+
+                while (current <= today) {
+                    // 85% chance present — realistic school pattern
+                    const status = Math.random() < 0.85 ? "present" : "absent";
+
+                    newHistory.push({
+                        date: current.toISOString().split("T")[0],
+                        status: status
+                    });
+
+                    current.setDate(current.getDate() + 1);
+                }
+
+                student.history = newHistory;
+            });
+
+            saveStudents();
+        }
+
+        // Close modals when clicking outside
+        document.getElementById('historyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('historyModal');
+            }
+        });
+
+        document.getElementById('rollCallModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                if (confirm('Are you sure you want to exit roll call?')) {
+                    closeRollCall();
+                }
+            }
+        });
+
+        // Allow Enter key to add student
+        document.getElementById('studentName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addStudent();
+            }
+        });
+
+        // Initialize
+        loadStudents();
+        generateMockHistoryForAllStudents();
+        displayDate();
+        renderStudents();
+
+    </script>
+    <button class="roll-call-btn" onclick="window.location.href='mainquiz'">
+    Create Quiz/Homework with AI Assistance for Class
+    </button>
+</body>
+</html>

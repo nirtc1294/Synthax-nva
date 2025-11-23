@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Pro - Customer Relationship Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            padding: 0 20px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item.active {
+            background: rgba(255,255,255,0.2);
+            border-left: 4px solid white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1a202c;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1a202c;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .icon-blue { background: #dbeafe; color: #2563eb; }
+        .icon-green { background: #d1fae5; color: #10b981; }
+        .icon-purple { background: #e9d5ff; color: #8b5cf6; }
+        .icon-orange { background: #fed7aa; color: #f97316; }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-new { background: #dbeafe; color: #2563eb; }
+        .badge-qualified { background: #fef3c7; color: #f59e0b; }
+        .badge-proposal { background: #e9d5ff; color: #8b5cf6; }
+        .badge-won { background: #d1fae5; color: #10b981; }
+        .badge-lost { background: #fee2e2; color: #ef4444; }
+        .badge-paid { background: #d1fae5; color: #10b981; }
+        .badge-pending { background: #fef3c7; color: #f59e0b; }
+        .badge-overdue { background: #fee2e2; color: #ef4444; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+        }
+
+        .close-btn {
+            font-size: 28px;
+            cursor: pointer;
+            color: #64748b;
+            background: none;
+            border: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Deal Pipeline */
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .pipeline-column {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .pipeline-header {
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .deal-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .deal-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .deal-card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .deal-card-value {
+            color: #10b981;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .deal-card-company {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .logo,
+            .nav-item span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Data storage - Define at the very top
+        let contacts = [];
+        let deals = [];
+        let invoices = [];
+        let nextContactId = 1;
+        let nextDealId = 1;
+        let nextInvoiceId = 1;
+
+        // View switching
+        function switchView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(viewName).classList.add('active');
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                if (item.getAttribute('data-view') === viewName) {
+                    item.classList.add('active');
+                }
+            });
+            
+            if (viewName === 'contacts') renderContacts();
+            if (viewName === 'deals') renderDeals();
+            if (viewName === 'invoices') renderInvoices();
+        }
+
+        // Contacts
+        function openContactModal(contact = null) {
+            document.getElementById('contactModal').classList.add('active');
+            if (contact) {
+                document.getElementById('contactModalTitle').textContent = 'Edit Contact';
+                document.getElementById('contactId').value = contact.id;
+                document.getElementById('contactName').value = contact.name;
+                document.getElementById('contactCompany').value = contact.company;
+                document.getElementById('contactEmail').value = contact.email;
+                document.getElementById('contactPhone').value = contact.phone;
+            } else {
+                document.getElementById('contactModalTitle').textContent = 'Add Contact';
+                document.getElementById('contactForm').reset();
+                document.getElementById('contactId').value = '';
+            }
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('active');
+        }
+
+        function saveContact(e) {
+            e.preventDefault();
+            const id = document.getElementById('contactId').value;
+            const contact = {
+                id: id ? parseInt(id) : nextContactId++,
+                name: document.getElementById('contactName').value,
+                company: document.getElementById('contactCompany').value,
+                email: document.getElementById('contactEmail').value,
+                phone: document.getElementById('contactPhone').value
+            };
+
+            if (id) {
+                const index = contacts.findIndex(c => c.id === parseInt(id));
+                contacts[index] = contact;
+            } else {
+                contacts.push(contact);
+            }
+
+            closeContactModal();
+            renderContacts();
+            updateDashboard();
+        }
+
+        function deleteContact(id) {
+            if (confirm('Are you sure you want to delete this contact?')) {
+                contacts = contacts.filter(c => c.id !== id);
+                renderContacts();
+                updateDashboard();
+            }
+        }
+
+        function renderContacts() {
+            const tbody = document.getElementById('contactsTableBody');
+            const empty = document.getElementById('contactsEmpty');
+            
+            if (contacts.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            
+            empty.style.display = 'none';
+            tbody.innerHTML = contacts.map(c => `
+                <tr>
+                    <td><strong>${c.name}</strong></td>
+                    <td>${c.company}</td>
+                    <td>${c.email}</td>
+                    <td>${c.phone || '-'}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick='openContactModal(${JSON.stringify(c).replace(/'/g, "&#39;")})'>Edit</button>
+                            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteContact(${c.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Deals
+        function openDealModal(deal = null) {
+            document.getElementById('dealModal').classList.add('active');
+            if (deal) {
+                document.getElementById('dealModalTitle').textContent = 'Edit Deal';
+                document.getElementById('dealId').value = deal.id;
+                document.getElementById('dealName').value = deal.name;
+                document.getElementById('dealCompany').value = deal.company;
+                document.getElementById('dealValue').value = deal.value;
+                document.getElementById('dealStage').value = deal.stage;
+                document.getElementById('dealNotes').value = deal.notes || '';
+            } else {
+                document.getElementById('dealModalTitle').textContent = 'Add Deal';
+                document.getElementById('dealForm').reset();
+                document.getElementById('dealId').value = '';
+            }
+        }
+
+        function closeDealModal() {
+            document.getElementById('dealModal').classList.remove('active');
+        }
+
+        function saveDeal(e) {
+            e.preventDefault();
+            const id = document.getElementById('dealId').value;
+            const deal = {
+                id: id ? parseInt(id) : nextDealId++,
+                name: document.getElementById('dealName').value,
+                company: document.getElementById('dealCompany').value,
+                value: parseFloat(document.getElementById('dealValue').value),
+                stage: document.getElementById('dealStage').value,
+                notes: document.getElementById('dealNotes').value
+            };
+
+            if (id) {
+                const index = deals.findIndex(d => d.id === parseInt(id));
+                deals[index] = deal;
+            } else {
+                deals.push(deal);
+            }
+
+            closeDealModal();
+            renderDeals();
+            updateDashboard();
+        }
+
+        function deleteDeal(id) {
+            if (confirm('Are you sure you want to delete this deal?')) {
+                deals = deals.filter(d => d.id !== id);
+                renderDeals();
+                updateDashboard();
+            }
+        }
+
+        function renderDeals() {
+            ['new', 'qualified', 'proposal', 'won'].forEach(stage => {
+                const container = document.getElementById(`pipeline${stage.charAt(0).toUpperCase() + stage.slice(1)}`);
+                const stageDeals = deals.filter(d => d.stage === stage);
+                
+                if (stageDeals.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; color: #94a3b8; padding: 20px;">No deals</div>';
+                } else {
+                    container.innerHTML = stageDeals.map(d => `
+                        <div class="deal-card" onclick='openDealModal(${JSON.stringify(d).replace(/'/g, "&#39;")})'>
+                            <div class="deal-card-title">${d.name}</div>
+                            <div class="deal-card-value">$${d.value.toLocaleString()}</div>
+                            <div class="deal-card-company">${d.company}</div>
+                        </div>
+                    `).join('');
+                }
+            });
+        }
+
+        // Invoices
+        function openInvoiceModal(invoice = null) {
+            document.getElementById('invoiceModal').classList.add('active');
+            if (invoice) {
+                document.getElementById('invoiceModalTitle').textContent = 'Edit Invoice';
+                document.getElementById('invoiceId').value = invoice.id;
+                document.getElementById('invoiceClient').value = invoice.client;
+                document.getElementById('invoiceAmount').value = invoice.amount;
+                document.getElementById('invoiceDate').value = invoice.date;
+                document.getElementById('invoiceDueDate').value = invoice.dueDate;
+                document.getElementById('invoiceStatus').value = invoice.status;
+                document.getElementById('invoiceDescription').value = invoice.description || '';
+            } else {
+                document.getElementById('invoiceModalTitle').textContent = 'Create Invoice';
+                document.getElementById('invoiceForm').reset();
+                document.getElementById('invoiceId').value = '';
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('invoiceDate').value = today;
+            }
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').classList.remove('active');
+        }
+
+        function saveInvoice(e) {
+            e.preventDefault();
+            const id = document.getElementById('invoiceId').value;
+            const invoiceNum = id ? parseInt(id) : nextInvoiceId;
+            const invoice = {
+                id: id ? parseInt(id) : nextInvoiceId++,
+                invoiceNumber: `INV-${invoiceNum.toString().padStart(4, '0')}`,
+                client: document.getElementById('invoiceClient').value,
+                amount: parseFloat(document.getElementById('invoiceAmount').value),
+                date: document.getElementById('invoiceDate').value,
+                dueDate: document.getElementById('invoiceDueDate').value,
+                status: document.getElementById('invoiceStatus').value,
+                description: document.getElementById('invoiceDescription').value
+            };
+
+            if (id) {
+                const index = invoices.findIndex(i => i.id === parseInt(id));
+                invoices[index] = invoice;
+            } else {
+                invoices.push(invoice);
+            }
+
+            closeInvoiceModal();
+            renderInvoices();
+            updateDashboard();
+        }
+
+        function deleteInvoice(id) {
+            if (confirm('Are you sure you want to delete this invoice?')) {
+                invoices = invoices.filter(i => i.id !== id);
+                renderInvoices();
+                updateDashboard();
+            }
+        }
+
+        function renderInvoices() {
+            const tbody = document.getElementById('invoicesTableBody');
+            const empty = document.getElementById('invoicesEmpty');
+            
+            if (invoices.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            
+            empty.style.display = 'none';
+            tbody.innerHTML = invoices.map(inv => `
+                <tr>
+                    <td><strong>${inv.invoiceNumber}</strong></td>
+                    <td>${inv.client}</td>
+                    <td><strong>$${inv.amount.toLocaleString()}</strong></td>
+                    <td>${new Date(inv.date).toLocaleDateString()}</td>
+                    <td>${new Date(inv.dueDate).toLocaleDateString()}</td>
+                    <td><span class="badge badge-${inv.status}">${inv.status.toUpperCase()}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick='openInvoiceModal(${JSON.stringify(inv).replace(/'/g, "&#39;")})'>Edit</button>
+                            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteInvoice(${inv.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            document.getElementById('totalContacts').textContent = contacts.length;
+            document.getElementById('activeDeals').textContent = deals.filter(d => d.stage !== 'won').length;
+            
+            const totalRevenue = deals.filter(d => d.stage === 'won').reduce((sum, d) => sum + d.value, 0);
+            document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toLocaleString();
+            
+            const pendingInvoices = invoices.filter(i => i.status === 'pending').length;
+            document.getElementById('pendingInvoices').textContent = pendingInvoices;
+        }
+
+        // Add sample data
+        function addSampleData() {
+            contacts = [
+                { id: 1, name: 'John Smith', company: 'Tech Corp', email: 'john@techcorp.com', phone: '555-0101' },
+                { id: 2, name: 'Sarah Johnson', company: 'Digital Solutions', email: 'sarah@digital.com', phone: '555-0102' },
+                { id: 3, name: 'Mike Davis', company: 'Innovation Labs', email: 'mike@innovation.com', phone: '555-0103' }
+            ];
+            nextContactId = 4;
+
+            deals = [
+                { id: 1, name: 'Website Redesign', company: 'Tech Corp', value: 15000, stage: 'proposal', notes: 'Modern design needed' },
+                { id: 2, name: 'CRM Implementation', company: 'Digital Solutions', value: 25000, stage: 'qualified', notes: 'Urgent requirement' },
+                { id: 3, name: 'Mobile App', company: 'Innovation Labs', value: 50000, stage: 'new', notes: 'iOS and Android' },
+                { id: 4, name: 'SEO Services', company: 'Tech Corp', value: 5000, stage: 'won', notes: 'Monthly retainer' }
+            ];
+            nextDealId = 5;
+
+            invoices = [
+                { id: 1, invoiceNumber: 'INV-0001', client: 'Tech Corp', amount: 5000, date: '2024-11-01', dueDate: '2024-11-30', status: 'paid', description: 'Monthly SEO services' },
+                { id: 2, invoiceNumber: 'INV-0002', client: 'Digital Solutions', amount: 12500, date: '2024-11-15', dueDate: '2024-12-15', status: 'pending', description: 'CRM consultation phase 1' },
+                { id: 3, invoiceNumber: 'INV-0003', client: 'Innovation Labs', amount: 25000, date: '2024-11-20', dueDate: '2024-11-25', status: 'overdue', description: 'Mobile app deposit' }
+            ];
+            nextInvoiceId = 4;
+
+            updateDashboard();
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            addSampleData();
+            renderContacts();
+            renderDeals();
+            renderInvoices();
+        });
+    </script>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo"> CRM Pro</div>
+            <div class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+                <span></span>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" data-view="contacts" onclick="switchView('contacts')">
+                <span></span>
+                <span>Contacts</span>
+            </div>
+            <div class="nav-item" data-view="deals" onclick="switchView('deals')">
+                <span></span>
+                <span>Deals</span>
+            </div>
+            <div class="nav-item" data-view="invoices" onclick="switchView('invoices')">
+                <span></span>
+                <span>Invoices</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard" class="view active">
+                <div class="header">
+                    <h1>Dashboard</h1>
+                </div>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div class="card-title">Total Contacts</div>
+                                <div class="card-value" id="totalContacts">0</div>
+                            </div>
+                            <div class="card-icon icon-blue"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div class="card-title">Active Deals</div>
+                                <div class="card-value" id="activeDeals">0</div>
+                            </div>
+                            <div class="card-icon icon-green"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div class="card-title">Total Revenue</div>
+                                <div class="card-value" id="totalRevenue">$0</div>
+                            </div>
+                            <div class="card-icon icon-purple"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div class="card-title">Pending Invoices</div>
+                                <div class="card-value" id="pendingInvoices">0</div>
+                            </div>
+                            <div class="card-icon icon-orange"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts View -->
+            <div id="contacts" class="view">
+                <div class="header">
+                    <h1>Contacts</h1>
+                    <button class="btn btn-primary" onclick="openContactModal()">+ Add Contact</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="contactsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactsTableBody">
+                        </tbody>
+                    </table>
+                    <div id="contactsEmpty" class="empty-state">
+                        <div class="empty-state-icon"></div>
+                        <h3>No contacts yet</h3>
+                        <p>Start by adding your first contact</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deals View -->
+            <div id="deals" class="view">
+                <div class="header">
+                    <h1>Deals Pipeline</h1>
+                    <button class="btn btn-primary" onclick="openDealModal()">+ Add Deal</button>
+                </div>
+                
+                <div class="pipeline">
+                    <div class="pipeline-column">
+                        <div class="pipeline-header"> New</div>
+                        <div id="pipelineNew"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <div class="pipeline-header">✅ Qualified</div>
+                        <div id="pipelineQualified"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <div class="pipeline-header"> Proposal</div>
+                        <div id="pipelineProposal"></div>
+                    </div>
+                    <div class="pipeline-column">
+                        <div class="pipeline-header"> Won</div>
+                        <div id="pipelineWon"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices View -->
+            <div id="invoices" class="view">
+                <div class="header">
+                    <h1>Invoices</h1>
+                    <button class="btn btn-primary" onclick="openInvoiceModal()">+ Create Invoice</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="invoicesTable">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Client</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoicesTableBody">
+                        </tbody>
+                    </table>
+                    <div id="invoicesEmpty" class="empty-state">
+                        <div class="empty-state-icon">
