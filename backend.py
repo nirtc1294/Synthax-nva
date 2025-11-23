@@ -1,8 +1,13 @@
+import os
 import json
 import groq
+from dotenv import load_dotenv
+
+load_dotenv()
+import os
 
 def generate(grade: int, topic: str, questions: int, time: int, file):
-    client = groq.Client(api_key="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")
+    client = groq.Client(api_key=os.environ['API_KEY'])
 
     all_questions = []  # List that stores all generated question dicts
 
